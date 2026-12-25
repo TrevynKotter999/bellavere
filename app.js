@@ -215,7 +215,10 @@ function renderProducts() {
           <span class="product-card__cat">${product.categoryLabel}</span>
           <h3 class="product-card__title">${product.title}</h3>
           <p class="product-card__desc">${product.description}</p>
-          <div class="product-card__swatches">${swatchesHtml}</div>
+          <div class="product-card__swatches">
+            ${swatchesHtml}
+            <span style="font-size:0.7rem;color:var(--muted);margin-left:4px;">${COLORWAYS[activeColor].name}</span>
+          </div>
           <div class="product-card__footer">
             <span class="product-card__price">${formatPrice(product.price)}</span>
             <div class="product-card__actions">
@@ -670,6 +673,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("#tagFoilSwatches .foil-btn").forEach((b) => b.classList.remove("is-active"));
     btn.classList.add("is-active");
     tagPreview.dataset.foil = btn.dataset.foil;
+  });
+
+  document.getElementById("saveTagBtn")?.addEventListener("click", () => {
+    const initials = (initialsInput.value.trim().toUpperCase() || "B.V.");
+    const shade = tagPreview.dataset.leather || "espresso";
+    const foil = tagPreview.dataset.foil || "gold";
+    state.selectedColors["heritage-weekender-duffle"] = COLORWAYS[shade] ? shade : "espresso";
+    addToBag("heritage-weekender-duffle", `${initials} (${foil})`);
+    showToast(`Saved custom ${initials} tag with The Heritage 50 Weekender`);
   });
 
   // Client Advisor Widget
