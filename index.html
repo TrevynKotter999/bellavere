@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BELLAVERE — Luxury Leather Goods, Trunks &amp; Accessories</title>
+  <meta name="description" content="Bellavere. Founded 1889. Handcrafted heritage trunks, fine leather goods, silk accessories, and signature fragrances." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Monogram Pattern Definition -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <pattern id="bellavere-monogram" width="84" height="84" patternUnits="userSpaceOnUse">
+        <rect width="84" height="84" fill="none" />
+        <path d="M42 10 C46 22, 62 38, 74 42 C62 46, 46 62, 42 74 C38 62, 22 46, 10 42 C22 38, 38 22, 42 10 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.32" />
+        <circle cx="42" cy="42" r="5" fill="none" stroke="currentColor" stroke-width="0.9" opacity="0.38" />
+        <text x="0" y="14" font-family="Cinzel, serif" font-size="11" letter-spacing="1" fill="currentColor" opacity="0.38">BV</text>
+        <text x="70" y="82" font-family="Cinzel, serif" font-size="11" letter-spacing="1" fill="currentColor" opacity="0.38">BV</text>
+        <path d="M42 2 L44 6 L48 8 L44 10 L42 14 L40 10 L36 8 L40 6 Z" fill="currentColor" opacity="0.24" />
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__crest">
+        <svg viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <polygon points="32,3 53,12 61,32 53,52 32,61 11,52 3,32 11,12" fill="none" stroke="currentColor" stroke-width="1.4" />
+          <polygon points="32,8 49,15 56,32 49,49 32,56 15,49 8,32 15,15" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.55" />
+          <text x="32" y="37" text-anchor="middle" font-family="Cinzel, serif" font-size="18" font-weight="600" letter-spacing="1.5" fill="currentColor">BV</text>
+        </svg>
+      </div>
+      <div class="preloader__wordmark">BELLAVERE</div>
+      <div class="preloader__line"></div>
+      <div class="preloader__city">EST. 1889</div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-ribbon">
+    <span>COMPLIMENTARY INSURED EXPRESS SHIPPING &amp; SIGNATURE GIFT PACKAGING ON ALL ORDERS</span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <nav class="nav-group nav-left" aria-label="Primary Navigation">
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#worlds" class="nav-link">Departments</a>
+        <a href="#atelier" class="nav-link">Craftsmanship</a>
+        <a href="#personalize" class="nav-link">Personalize</a>
+      </nav>
+
+      <a href="#top" class="brand-logo" aria-label="Bellavere Home">
+        <span class="brand-logo__row">
+          <svg class="brand-crest-svg" viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">
+            <polygon points="20,2 33,8 38,20 33,32 20,38 7,32 2,20 7,8" fill="none" stroke="currentColor" stroke-width="1.3" />
+            <text x="20" y="24" text-anchor="middle" font-family="Cinzel, serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="currentColor">BV</text>
+          </svg>
+          <span class="brand-logo__main">BELLAVERE</span>
+        </span>
+        <span class="brand-logo__sub">NEW YORK • PARIS</span>
+      </a>
+
+      <div class="nav-group nav-right">
+        <button class="icon-btn" id="openSearchBtn" type="button">Search</button>
+        <button class="icon-btn" id="openWishlistBtn" type="button">Saved (<span id="wishlistCount">0</span>)</button>
+        <button class="icon-btn" id="openSalonModal" type="button">Appointments</button>
+        <button class="bag-trigger" id="openBagBtn" type="button" aria-label="Open Shopping Bag">
+          <span>Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav__links">
+      <a href="#collections" class="mobile-nav__link">Collections</a>
+      <a href="#worlds" class="mobile-nav__link">Departments</a>
+      <a href="#atelier" class="mobile-nav__link">Craftsmanship</a>
+      <a href="#personalize" class="mobile-nav__link">Personalize</a>
+      <button class="mobile-nav__link mobile-nav__btn" id="mobileSearchBtn" type="button">Search Catalog</button>
+      <button class="mobile-nav__link mobile-nav__btn" id="mobileSalonBtn" type="button">Book an Appointment</button>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- HERO CAMPAIGN (FULL-BLEED EDITORIAL) -->
+    <section class="hero">
+      <img src="assets/hero-trunk.jpg" alt="Bellavere Winter Collection — Leather Trunks and Handbags" class="hero__bg-img" fetchpriority="high" decoding="async" />
+      <div class="hero__scrim"></div>
+
+      <div class="hero__container">
+        <div class="hero__copy" data-reveal>
+          <p class="eyebrow">WINTER COLLECTION • NEW YORK &amp; PARIS</p>
+          <h1 class="hero__title">
+            The Art of <em>Timeless Travel</em>
+          </h1>
+          <p class="hero__subtitle">
+            Handcrafted leather trunks and architectural calfskin silhouettes,
+            finished in natural vachetta trim and solid brass.
+          </p>
+          <div class="hero__actions">
+            <a href="#collections" class="btn btn--gold">Shop the Collection</a>
+            <a href="#personalize" class="btn btn--ghost">Custom Monogramming</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__scroll-indicator">
+        <span>EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section class="worlds section" id="worlds">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="eyebrow">CURATED DEPARTMENTS</p>
+          <h2 class="section-title">Four Pillars of <em>Heritage</em></h2>
+        </div>
+
+        <div class="worlds-grid">
+          <article class="world-card" data-filter-jump="handbags" data-reveal>
+            <div class="world-card__content">
+              <span class="world-card__num">01</span>
+              <h3>Handbags</h3>
+              <p>Architectural calfskin and evening silhouettes finished with solid gold-tone clasps.</p>
+              <span class="world-card__cta">Shop Handbags →</span>
+            </div>
+          </article>
+
+          <article class="world-card" data-filter-jump="trunks" data-reveal>
+            <div class="world-card__content">
+              <span class="world-card__num">02</span>
+              <h3>Heritage Trunks</h3>
+              <p>Hand-riveted hardwood trunks clad in coated monogram canvas and brass corners.</p>
+              <span class="world-card__cta">Shop Trunks →</span>
+            </div>
+          </article>
+
+          <article class="world-card" data-filter-jump="fragrance" data-reveal>
+            <div class="world-card__content">
+              <span class="world-card__num">03</span>
+              <h3>Fragrance &amp; Silk</h3>
+              <p>Reserve oud, Damask rose, and warm ambergris bottled beside hand-rolled silk scarves.</p>
+              <span class="world-card__cta">Shop Fragrance →</span>
+            </div>
+          </article>
+
+          <article class="world-card" data-filter-jump="travel" data-reveal>
+            <div class="world-card__content">
+              <span class="world-card__num">04</span>
+              <h3>Travel &amp; Luggage</h3>
+              <p>Supple weekender duffles and cabin carry-ons engineered for effortless departure.</p>
+              <span class="world-card__cta">Shop Travel →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIGNATURE COLLECTIONS -->
+    <section class="collections section" id="collections">
+      <div class="container">
+        <div class="collections__top" data-reveal>
+          <div>
+            <p class="eyebrow">AUTUMN / WINTER RELEASES</p>
+            <h2 class="section-title">The Signature <em>Editions</em></h2>
+          </div>
+
+          <div class="collections__controls">
+            <div class="filter-bar" role="tablist" aria-label="Filter collection by category">
+              <button class="filter-btn is-active" data-filter="all" type="button">All Pieces</button>
+              <button class="filter-btn" data-filter="handbags" type="button">Handbags</button>
+              <button class="filter-btn" data-filter="trunks" type="button">Trunks</button>
+              <button class="filter-btn" data-filter="travel" type="button">Travel</button>
+              <button class="filter-btn" data-filter="fragrance" type="button">Fragrance &amp; Silk</button>
+              <button class="filter-btn" data-filter="saved" type="button">Saved (<span id="savedTabCount">0</span>)</button>
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- EDITORIAL CAMPAIGN LOOKBOOK -->
+    <section class="lookbook section section--ivory" id="lookbook">
+      <div class="container">
+        <div class="lookbook__header" data-reveal>
+          <div>
+            <p class="eyebrow">WINTER 2026 CAMPAIGN</p>
+            <h2 class="section-title">The Editorial <em>Lookbook</em></h2>
+          </div>
+          <div class="lookbook__nav">
+            <button class="lookbook-arrow" id="lookbookPrev" type="button" aria-label="Previous look">←</button>
+            <span class="lookbook-counter" id="lookbookCounter">01 / 03</span>
+            <button class="lookbook-arrow" id="lookbookNext" type="button" aria-label="Next look">→</button>
+          </div>
+        </div>
+
+        <div class="lookbook__stage" data-reveal>
+          <div class="lookbook__media">
+            <img id="lookbookImg" src="assets/hero-trunk.jpg" alt="Bellavere Winter 2026 Campaign" />
+          </div>
+          <div class="lookbook__info">
+            <span class="eyebrow" id="lookbookChapter">CHAPTER I — THE GRAND DEPARTURE</span>
+            <h3 id="lookbookTitle">Heritage Steamer Trunk 90</h3>
+            <p id="lookbookDesc">
+              Built over kiln-dried poplar with hand-riveted antique brass corners and buckled
+              saddle-leather straps. Designed to age with every mile.
+            </p>
+            <div class="lookbook__actions">
+              <button class="btn btn--gold" id="lookbookShopBtn" type="button">Shop Featured Piece</button>
+              <button class="mini-btn" id="lookbookNextInline" type="button">Next Chapter →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFTSMANSHIP & MONOGRAM STUDIO -->
+    <section class="atelier section section--ivory" id="atelier">
+      <div class="container atelier__grid">
+        <div class="atelier__story" data-reveal>
+          <p class="eyebrow eyebrow--dark">CRAFTSMANSHIP • HERITAGE WORKSHOP</p>
+          <h2 class="section-title">
+            One Hundred Forty-Two<br />
+            <em>Hand-Stitched Steps</em>
+          </h2>
+          <p class="atelier__lead">
+            Since 1889, every Bellavere piece has been cut from full-grain French calfskin,
+            bonded over kiln-dried poplar, and finished with solid brass locks cast in our private foundry.
+          </p>
+
+          <div class="atelier__metrics">
+            <div class="metric">
+              <span class="metric__val">1889</span>
+              <span class="metric__label">Year Founded</span>
+            </div>
+            <div class="metric">
+              <span class="metric__val">142</span>
+              <span class="metric__label">Artisan Steps</span>
+            </div>
+            <div class="metric">
+              <span class="metric__val">24K</span>
+              <span class="metric__label">Gold-Plated Brass</span>
+            </div>
+          </div>
+
+          <div class="craft-steps" id="craftSteps">
+            <div class="craft-tabs">
+              <button class="craft-tab is-active" data-craft="0" type="button">01. Leather</button>
+              <button class="craft-tab" data-craft="1" type="button">02. Frame</button>
+              <button class="craft-tab" data-craft="2" type="button">03. Stitching</button>
+              <button class="craft-tab" data-craft="3" type="button">04. Hardware</button>
+            </div>
+            <p class="craft-detail" id="craftDetail">
+              Only the top 4% of full-grain French calfskin hides are selected, drum-dyed for depth, and rested for six weeks before cutting.
+            </p>
+          </div>
+
+          <div class="atelier__photo-frame">
+            <img src="assets/atelier-craft.jpg" alt="Master leatherworker hand-stitching full-grain calfskin leather with waxed thread" />
+          </div>
+        </div>
+
+        <!-- Interactive Custom Monogram Studio -->
+        <div class="monogram-studio" id="personalize" data-reveal>
+          <div class="monogram-studio__header">
+            <span class="eyebrow">COMPLIMENTARY HOT-STAMPING</span>
+            <h3>Monogram Studio</h3>
+            <p>Preview your initials hand-stamped onto a Bellavere calfskin luggage tag.</p>
+          </div>
+
+          <div class="tag-preview-stage">
+            <div class="leather-tag" id="leatherTagPreview" data-leather="espresso" data-foil="gold">
+              <div class="leather-tag__buckle"></div>
+              <div class="leather-tag__stitching"></div>
+              <div class="leather-tag__crest">BV</div>
+              <div class="leather-tag__initials" id="tagInitialsOutput">B.V.</div>
+              <div class="leather-tag__paris">NEW YORK</div>
+            </div>
+          </div>
+
+          <div class="studio-controls">
+            <div class="control-group">
+              <label for="initialsInput">Initials (Up to 3 Letters)</label>
+              <input id="initialsInput" type="text" maxlength="4" value="B.V." placeholder="e.g. A.L." autocomplete="off" />
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label>Leather Shade</label>
+                <div class="swatch-row" id="tagLeatherSwatches">
+                  <button class="swatch is-active" data-leather="espresso" style="--swatch:#4A2C1D" title="Chestnut Monogram" type="button"></button>
+                  <button class="swatch" data-leather="sapphire" style="--swatch:#B8844C" title="Natural Vachetta" type="button"></button>
+                  <button class="swatch" data-leather="burgundy" style="--swatch:#581423" title="Deep Burgundy" type="button"></button>
+                  <button class="swatch" data-leather="emerald" style="--swatch:#103D2E" title="Forest Emerald" type="button"></button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label>Foil Stamp</label>
+                <div class="foil-row" id="tagFoilSwatches">
+                  <button class="foil-btn is-active" data-foil="gold" type="button">24K Gold</button>
+                  <button class="foil-btn" data-foil="silver" type="button">Silver</button>
+                  <button class="foil-btn" data-foil="blind" type="button">Blind Deboss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVATE APPOINTMENT BANNER -->
+    <section class="salon-banner">
+      <div class="container salon-banner__inner" data-reveal>
+        <p class="eyebrow">BY PRIVATE APPOINTMENT</p>
+        <h2>Fifth Avenue Private Salon</h2>
+        <p>
+          Experience custom trunk commissions and private archive viewings one-on-one
+          with a Bellavere Client Advisor.
+        </p>
+        <button class="btn btn--gold" id="bannerSalonBtn" type="button">Book a Private Appointment</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="brand-logo brand-logo--footer">
+          <span class="brand-logo__row">
+            <svg class="brand-crest-svg" viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">
+              <polygon points="20,2 33,8 38,20 33,32 20,38 7,32 2,20 7,8" fill="none" stroke="currentColor" stroke-width="1.3" />
+              <text x="20" y="24" text-anchor="middle" font-family="Cinzel, serif" font-size="12" font-weight="600" letter-spacing="0.8" fill="currentColor">BV</text>
+            </svg>
+            <span class="brand-logo__main">BELLAVERE</span>
+          </span>
+          <span class="brand-logo__sub">EST. 1889</span>
+        </div>
+        <p>
+          Fine Leather Goods &amp; Heritage Trunks. Crafted for collectors of timeless form.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Bellavere</h4>
+        <a href="#collections">Signature Editions</a>
+        <a href="#worlds">Departments</a>
+        <a href="#atelier">Craftsmanship</a>
+        <a href="#personalize">Monogram Studio</a>
+      </div>
+
+      <div class="footer__col">
+        <h4>Flagship Boutiques</h4>
+        <span>712 Fifth Avenue, New York</span>
+        <span>Rodeo Drive, Beverly Hills</span>
+        <span>Place Vendôme, Paris</span>
+        <span>New Bond Street, London</span>
+      </div>
+
+      <div class="footer__col footer__newsletter">
+        <h4>Private Client List</h4>
+        <p>Receive invitations to trunk shows and limited numbered releases.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
+          <button type="submit">Join</button>
+        </form>
+        <span class="newsletter-msg" id="newsletterMsg" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <span>© 2026 Bellavere. All rights reserved.</span>
+      <div class="currency-switch" aria-label="Select currency">
+        <span>Currency:</span>
+        <button class="currency-btn is-active" data-currency="USD" type="button">USD ($)</button>
+        <button class="currency-btn" data-currency="EUR" type="button">EUR (€)</button>
+        <button class="currency-btn" data-currency="GBP" type="button">GBP (£)</button>
+      </div>
+      <span>Fine Leather Goods • Established 1889</span>
+    </div>
+  </footer>
+
+  <!-- SEARCH MODAL -->
+  <div class="modal" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close-search></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-close-search aria-label="Close search" type="button">✕</button>
+      <div class="search-modal__inner">
+        <p class="eyebrow">CATALOG SEARCH</p>
+        <input type="search" id="searchInput" class="search-input" placeholder="Search trunks, handbags, calfskin, fragrance..." autocomplete="off" />
+        <div class="search-results" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div class="modal" id="productModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__panel">
+      <button class="modal__close" data-close-modal aria-label="Close modal" type="button">✕</button>
+      <div class="modal__body" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- PRIVATE APPOINTMENT MODAL -->
+  <div class="modal" id="salonModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close-salon></div>
+    <div class="modal__panel modal__panel--narrow">
+      <button class="modal__close" data-close-salon aria-label="Close modal" type="button">✕</button>
+      <div class="salon-form-wrap">
+        <p class="eyebrow">CLIENT SERVICES</p>
+        <h3 class="salon-form-title">Book a Private Appointment</h3>
+        <form id="salonForm" class="salon-form">
+          <label>
+            <span>Full Name</span>
+            <input type="text" required placeholder="Your full name" />
+          </label>
+          <label>
+            <span>Email Address</span>
+            <input type="email" required placeholder="client@domain.com" />
+          </label>
+          <label>
+            <span>Flagship Boutique</span>
+            <select>
+              <option>New York — 712 Fifth Avenue</option>
+              <option>Beverly Hills — Rodeo Drive</option>
+              <option>Paris — Place Vendôme</option>
+              <option>London — New Bond Street</option>
+            </select>
+          </label>
+          <label>
+            <span>Appointment Type</span>
+            <select>
+              <option>Custom Trunk Commission</option>
+              <option>Private Leather Goods Viewing</option>
+              <option>Personalization &amp; Monogramming</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--gold btn--full">Confirm Appointment Request</button>
+          <p class="salon-confirm" id="salonConfirm"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OUT SHOPPING BAG DRAWER -->
+  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true" aria-label="Shopping Bag">
+    <div class="bag-drawer__backdrop" id="closeBagBackdrop"></div>
+    <div class="bag-drawer__panel">
+      <div class="bag-drawer__header">
+        <div>
+          <span class="eyebrow">BELLAVERE</span>
+          <h3>Shopping Bag</h3>
+        </div>
+        <button class="modal__close" id="closeBagBtn" aria-label="Close Bag" type="button">✕</button>
+      </div>
+
+      <div class="bag-drawer__items" id="bagItems"></div>
+
+      <div class="bag-drawer__footer">
+        <label class="gift-wrap-toggle">
+          <input type="checkbox" id="waxSealCheck" checked />
+          <span>Complimentary Signature Ribbon &amp; Gift Box</span>
+        </label>
+        <div class="bag-total-row">
+          <span>Estimated Total</span>
+          <strong id="bagTotal">$0</strong>
+        </div>
+        <button class="btn btn--gold btn--full" id="checkoutBtn" type="button">Proceed to Checkout</button>
+        <div class="checkout-panel" id="checkoutPanel" hidden>
+          <form id="checkoutForm" class="checkout-form">
+            <input type="text" id="checkoutName" required placeholder="Recipient Full Name" />
+            <input type="text" id="checkoutAddress" required placeholder="Shipping Address (US)" />
+            <button type="submit" class="btn btn--gold btn--full">Place Insured Order</button>
+          </form>
+        </div>
+        <p class="checkout-note" id="checkoutNote"></p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Floating Client Advisor Widget -->
+  <div class="advisor-widget" id="advisorWidget">
+    <div class="advisor-panel" id="advisorPanel" hidden>
+      <div class="advisor-panel__head">
+        <div>
+          <span class="eyebrow" style="margin-bottom:2px;">BELLAVERE CONCIERGE</span>
+          <strong>Client Advisor</strong>
+        </div>
+        <button class="modal__close" id="closeAdvisorBtn" type="button" aria-label="Close Advisor" style="position:static;width:28px;height:28px;">✕</button>
+      </div>
+      <div class="advisor-messages" id="advisorMessages">
+        <div class="advisor-msg advisor-msg--bot">
+          Welcome to Bellavere. How may I assist you with trunks, leather care, or custom monogramming today?
+        </div>
+      </div>
+      <div class="advisor-prompts">
+        <button type="button" data-prompt="trunk">Which trunk fits carry-on?</button>
+        <button type="button" data-prompt="monogram">Monogram lead time?</button>
+        <button type="button" data-prompt="care">Calfskin &amp; vachetta care?</button>
+      </div>
+      <form class="advisor-form" id="advisorForm">
+        <input type="text" id="advisorInput" placeholder="Ask an advisor..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+    <button class="advisor-fab" id="advisorToggleBtn" type="button">Client Advisor</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
