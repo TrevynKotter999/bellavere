@@ -79,7 +79,7 @@ const PRODUCTS = [
     id: "amber-reserve-fragrance",
     title: "Amber Reserve Extrait & Silk Scarf",
     category: "fragrance",
-    categoryLabel: "Fragrance & Silk",
+    categoryLabel: "Cologne & Fragrance",
     badge: "Gift Set",
     price: 920,
     dimensions: "3.4 fl oz Extrait + 35 × 35 in Silk",
@@ -88,6 +88,36 @@ const PRODUCTS = [
     image: "assets/amber-parfum.jpg",
     swatches: ["burgundy", "emerald"],
     defaultColor: "burgundy"
+  },
+  {
+    id: "noir-vetiver-cologne",
+    title: "Noir Vetiver Eau de Cologne",
+    category: "fragrance",
+    categoryLabel: "Cologne & Fragrance",
+    badge: "Signature Scent",
+    price: 340,
+    dimensions: "3.4 fl oz / 100 ml",
+    material: "Smoked crystal flacon, weighted brass cap, cold-macerated botanical oils",
+    description: "Crisp Haitian vetiver, crushed black pepper, and dry Tuscan leather—a sharp, evening-ready cologne.",
+    image: "assets/amber-parfum.jpg",
+    imageFilter: "saturate(0.45) contrast(1.12) brightness(0.92)",
+    swatches: ["noir", "espresso"],
+    defaultColor: "noir"
+  },
+  {
+    id: "cedar-bergamot-cologne",
+    title: "Cedar & Bergamot Reserve Cologne",
+    category: "fragrance",
+    categoryLabel: "Cologne & Fragrance",
+    badge: "New Release",
+    price: 310,
+    dimensions: "3.4 fl oz / 100 ml",
+    material: "Faceted glass flacon, natural brass atomizer, small-batch Grasse essences",
+    description: "Sunlit Calabrian bergamot layered over Atlas cedarwood and clean white musk for effortless daily wear.",
+    image: "assets/amber-parfum.jpg",
+    imageFilter: "sepia(0.18) saturate(1.22) brightness(1.04)",
+    swatches: ["vachetta", "emerald"],
+    defaultColor: "vachetta"
   },
   {
     id: "collectors-vanity-trunk",
@@ -209,7 +239,7 @@ function renderProducts() {
           <button class="wishlist-btn ${isSaved ? "is-saved" : ""}" data-wishlist="${product.id}" type="button" aria-label="Save ${product.title}">
             ${isSaved ? "♥" : "♡"}
           </button>
-          <img src="${product.image}" alt="${product.title}" loading="lazy" />
+          <img src="${product.image}" alt="${product.title}" loading="lazy" style="${product.imageFilter ? `filter:${product.imageFilter}` : ""}" />
         </div>
         <div class="product-card__body">
           <span class="product-card__cat">${product.categoryLabel}</span>
@@ -443,6 +473,9 @@ function getAdvisorReply(text) {
   }
   if (t.includes("care") || t.includes("vachetta") || t.includes("calfskin")) {
     return "Keep natural vachetta dry and away from direct heat; over time it develops a rich honey patina. Store calfskin pieces in their signature flannel dust bag.";
+  }
+  if (t.includes("cologne") || t.includes("scent") || t.includes("perfume") || t.includes("fragrance")) {
+    return "We offer three signature scents: Noir Vetiver ($340) for crisp evening spice, Cedar & Bergamot ($310) for daily wear, and Amber Reserve ($920) with a silk scarf.";
   }
   return "Our Fifth Avenue and Place Vendôme advisors are available for private viewings. You can book directly via Appointments in the top bar.";
 }
